@@ -1,0 +1,51 @@
+{
+  "_comment": "MST-Weather final model configuration (5 input variables -> 6 output variables, 24 Swin blocks, 10 MoE blocks, 4 experts)",
+  "data": {
+    "stats_path": "stats/dataset_stats.json",
+    "normalize": true,
+    "data_format": "numpy",
+    "region": {
+      "name": "China",
+      "latitude": [3, 54],
+      "longitude": [72, 136],
+      "raw_shape": [205, 257],
+      "padded_shape": [208, 256]
+    },
+    "all_variables": ["u10", "v10", "t2m", "msl", "uvb", "tp"],
+    "input_variables": ["u10", "v10", "t2m", "msl", "tp"],
+    "output_variables": ["u10", "v10", "t2m", "msl", "uvb", "tp"],
+    "_comment_variables": "5 input variables (excluding uvb), 6 output variables (including uvb inferred from the other 5)"
+  },
+  "model": {
+    "input_channels": 10,
+    "output_channels": 6,
+    "_comment_channels": "10 input channels (5 variables x 2 timesteps), 6 output channels (6 variables x 1 timestep)",
+    "input_height": 208,
+    "input_width": 256,
+    "unet_base_channels": 32,
+    "unet_bilinear": false,
+    "swin_num_blocks": 24,
+    "swin_num_heads": 8,
+    "swin_window_size": 4,
+    "swin_mlp_ratio": 0.8,
+    "swin_drop_path_rate": 0.1,
+    "moe_blocks": [3, 5, 7, 11, 13, 15, 17, 19, 21, 23],
+    "_comment_moe": "Enable MoE in 10 blocks: [3, 5, 7, 11, 13, 15, 17, 19, 21, 23]",
+    "num_local_experts": 4,
+    "top_value": 1,
+    "capacity_factor": 1.25,
+    "cosine_router": true,
+    "normalize_gate": true,
+    "use_bpr": true,
+    "is_gshard_loss": true,
+    "gate_noise": 1.5,
+    "moe_drop": 0.1,
+    "aux_loss_weight": 0.08,
+    "use_reconstruction_loss": true,
+    "reconstruction_loss_weight": 0.1
+  },
+  "forecast": {
+    "step_hours": 6,
+    "default_num_steps": 7
+  }
+}

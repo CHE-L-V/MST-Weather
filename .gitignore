@@ -1,0 +1,39 @@
+# Model checkpoints and weights (published via GitHub Releases)
+checkpoints/
+checkpoints_*/
+*.pth
+*.pt
+*.ckpt
+
+# Data, predictions, and outputs
+data/
+predictions/
+outputs/
+
+# Logs
+logs/
+logs_*/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+
+# IDE and local tooling
+.vscode/
+.idea/
+.claude/
+.omc/
+
+# Non-redistributable local assets / generated PDFs
+font/
+China_map/
+*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db

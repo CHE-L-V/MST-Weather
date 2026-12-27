@@ -1,0 +1,38 @@
+THIRD-PARTY NOTICES AND ATTRIBUTIONS
+
+MST-Weather is released under the MIT License (see LICENSE). It incorporates
+ideas, architectural designs, weight layouts, or utility snippets inspired by
+or adapted from the following open-source projects and datasets:
+
+1. Microsoft Swin Transformer MoE (microsoft/Swin-Transformer)
+   - License: MIT License
+   - Copyright (c) Microsoft Corporation
+   - Repository: https://github.com/microsoft/Swin-Transformer
+   - Notes: The core Swin Transformer MoE block design in
+     `models/swin_moe_core.py` is adapted from the Swin Transformer MoE
+     architecture.
+
+2. Microsoft Tutel (microsoft/tutel)
+   - License: MIT License
+   - Copyright (c) Microsoft Corporation
+   - Repository: https://github.com/microsoft/tutel
+   - Notes: Optional native Mixture-of-Experts (MoE) execution backend and
+     compatible checkpoint tensor layout (`experts.batched_fc1_*`,
+     `experts.batched_fc2_*`, `gates.0.*`) used by `models/swin_moe_core.py`.
+
+3. PyTorch U-Net (milesial/Pytorch-UNet and referenced padding fixes)
+   - Repository: https://github.com/milesial/Pytorch-UNet
+   - Referenced commits cited in `models/dual_unet.py`:
+     * https://github.com/HaiyongJiang/U-Net-Pytorch-Unstructured-Buggy/commit/0e854509c2cea854e247a9c615f175f76fbb2e3a
+     * https://github.com/xiaopeng-liao/Pytorch-UNet/commit/8ebac70e633bac59fc22bb5195e513d5832fb3bd
+   - Notes: Standard U-Net double-convolution/downsampling/upsampling block
+     structure and odd-size spatial padding logic in `models/dual_unet.py`.
+
+4. ERA5 Reanalysis Dataset (Copernicus Climate Change Service / ECMWF)
+   - Source: https://cds.climate.copernicus.eu/
+   - Notes: Model weights were trained and evaluated on ERA5 reanalysis data
+     over the China region (3°N–54°N, 72°E–136°E, 0.25° grid, 6-hour steps).
+     Raw ERA5 data files are NOT redistributed in this repository; users
+     should obtain data directly from C3S/ECMWF under the applicable Copernicus
+     licence terms. Only aggregate channel normalization statistics
+     (`stats/dataset_stats.json`) are included for inference.

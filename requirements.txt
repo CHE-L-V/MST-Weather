@@ -1,0 +1,9 @@
+# Core inference dependencies
+torch>=2.0.0
+numpy>=1.24.0
+tqdm>=4.65.0
+
+# Optional: native Microsoft Tutel MoE acceleration on Linux + CUDA.
+# A pure-PyTorch Tutel-compatible MoE fallback is built into models/swin_moe_core.py
+# so inference works out-of-the-box on CPU, Windows, and Linux without Tutel.
+# tutel>=0.3.0
